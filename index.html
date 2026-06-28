@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#04121b" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Acuario Valparaíso · Recorridos en vivo</title>
+
+<!-- ════════════════ SINCRONIZACIÓN EN VIVO (no tocar) ════════════════ -->
+<script>
+  window.AQUA_SYNC = {
+    firebaseConfig: {
+      apiKey: "AIzaSyC9XXYU4iw8xf5UYbCogC9WxeuPXKwHSX4",
+      authDomain: "recorridos-acuario.firebaseapp.com",
+      databaseURL: "https://recorridos-acuario-default-rtdb.firebaseio.com",
+      projectId: "recorridos-acuario",
+      storageBucket: "recorridos-acuario.firebasestorage.app",
+      messagingSenderId: "819777695660",
+      appId: "1:819777695660:web:78133b2af2d468f65fd409",
+      measurementId: "G-X8TWYYVZFK"
+    },
+    room: "acuario-valpo"
+  };
+</script>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-0:#04121b; --bg-1:#07212f; --bg-2:#0b3a4c;
+    --card:rgba(8,40,53,.58); --card-2:rgba(10,52,68,.72); --line:rgba(120,222,236,.16);
+    --aqua:#34e0e8; --aqua-2:#67e8f9; --aqua-deep:#0b5c6a;
+    --coral:#ff7a5c; --coral-2:#ffb39c;
+    --live:#41e6ad; --violet:#b48bff;
+    --ink:#ecf9fc; --muted:#8fb6c3; --faint:#5d8090;
+    --r:22px;
+    --shadow:0 18px 40px -22px rgba(0,0,0,.7);
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; }
+  body{
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 80% at 18% -8%, #0e4a5e 0%, transparent 55%),
+      radial-gradient(120% 90% at 92% 0%, #123e58 0%, transparent 50%),
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 60%);
+    background-attachment:fixed;
+    min-height:100dvh;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .num{ font-family:'Space Grotesk','Plus Jakarta Sans',monospace; font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+
+  /* ambient light */
+  .aura{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .aura b{ position:absolute; border-radius:50%; filter:blur(46px); opacity:.5; }
+  .aura b:nth-child(1){ width:46vw; height:46vw; left:-14vw; top:-12vw; background:radial-gradient(circle,rgba(52,224,232,.30),transparent 70%); animation:drift 26s ease-in-out infinite; }
+  .aura b:nth-child(2){ width:42vw; height:42vw; right:-12vw; bottom:-16vw; background:radial-gradient(circle,rgba(180,139,255,.22),transparent 70%); animation:drift 32s ease-in-out infinite reverse; }
+  @keyframes drift{ 0%,100%{transform:translate(0,0)} 50%{transform:translate(4vw,3vh)} }
+
+  .shell{ position:relative; z-index:1; max-width:780px; margin:0 auto; padding:0 16px calc(40px + env(safe-area-inset-bottom)); }
+
+  /* top bar */
+  header.bar{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:14px 16px calc(14px + env(safe-area-inset-top)); padding-top:calc(14px + env(safe-area-inset-top));
+    background:linear-gradient(180deg, rgba(4,18,27,.92), rgba(4,18,27,.55) 70%, transparent);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  }
+  .barwrap{ max-width:780px; margin:0 auto; width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .brand{ display:flex; align-items:center; gap:11px; min-width:0; }
+  .logo{
+    width:42px; height:42px; border-radius:14px; flex:none; display:grid; place-items:center; font-size:21px;
+    background:linear-gradient(150deg,#0c4f60,#072733); border:1px solid var(--line);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 8px 20px -10px #000;
+  }
+  .bname{ font-weight:800; font-size:15px; line-height:1.05; letter-spacing:-.01em; }
+  .bsub{ font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--aqua-2); opacity:.85; margin-top:3px; }
+  .right{ display:flex; align-items:center; gap:10px; flex:none; }
+  .clock{ font-size:19px; font-weight:700; color:var(--ink); }
+  .clock span{ color:var(--faint); }
+  .pill{
+    display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border-radius:999px;
+    background:rgba(255,255,255,.05); border:1px solid var(--line);
+    font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; white-space:nowrap;
+  }
+  .pill .dot{ width:8px; height:8px; border-radius:50%; background:var(--faint); }
+  .pill.live{ color:#bff7e3; border-color:rgba(65,230,173,.4); } .pill.live .dot{ background:var(--live); box-shadow:0 0 0 0 rgba(65,230,173,.6); animation:beat 1.8s ease-out infinite; }
+  .pill.local{ color:#c8f3f8; border-color:rgba(52,224,232,.4); } .pill.local .dot{ background:var(--aqua); }
+  .pill.warn{ color:#ffe0b0; border-color:rgba(255,176,80,.4); } .pill.warn .dot{ background:#ffb04f; }
+  @keyframes beat{ 0%{box-shadow:0 0 0 0 rgba(65,230,173,.55)} 70%{box-shadow:0 0 0 7px rgba(65,230,173,0)} 100%{box-shadow:0 0 0 0 rgba(65,230,173,0)} }
+
+  /* banner */
+  .banner{
+    margin:14px 0 4px; padding:13px 15px; border-radius:16px;
+    background:linear-gradient(120deg, rgba(255,122,92,.12), rgba(52,224,232,.08));
+    border:1px solid rgba(255,122,92,.28);
+    display:flex; align-items:center; gap:12px; font-size:12.5px; color:#ffd9cd; font-weight:600;
+  }
+  .banner .ico{ font-size:18px; }
+  .banner button{
+    margin-left:auto; flex:none; cursor:pointer; font:inherit; font-weight:800; font-size:11px;
+    padding:8px 13px; border-radius:11px; color:#06212b; background:var(--coral-2); border:0; letter-spacing:.02em;
+  }
+
+  /* guide chips */
+  .section-label{ font-size:10px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--faint); margin:20px 2px 9px; }
+  nav.guides{ display:flex; gap:8px; overflow-x:auto; padding:2px 2px 8px; scrollbar-width:none; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; }
+  nav.guides::-webkit-scrollbar{ display:none; }
+  .chip{
+    flex:none; scroll-snap-align:start; cursor:pointer; font:inherit; font-weight:800; font-size:13px; letter-spacing:.01em;
+    padding:10px 16px; border-radius:14px; color:var(--muted);
+    background:var(--card); border:1px solid var(--line); transition:transform .12s, background .15s, color .15s, border-color .15s;
+  }
+  .chip:hover{ color:var(--ink); border-color:rgba(120,222,236,.34); }
+  .chip:active{ transform:scale(.95); }
+  .chip.active{ color:#052029; background:linear-gradient(140deg,var(--aqua-2),var(--aqua)); border-color:transparent; box-shadow:0 8px 22px -10px var(--aqua); }
+  .chip:focus-visible{ outline:2px solid var(--aqua-2); outline-offset:2px; }
+
+  .mine{ display:flex; align-items:center; gap:10px; margin:4px 2px 0; }
+  .switch{ display:inline-flex; align-items:center; gap:9px; cursor:pointer; font-size:12px; font-weight:700; color:var(--muted); user-select:none; }
+  .track{ width:40px; height:23px; border-radius:999px; background:rgba(255,255,255,.1); border:1px solid var(--line); position:relative; transition:background .18s; flex:none; }
+  .track::after{ content:""; position:absolute; top:2px; left:2px; width:17px; height:17px; border-radius:50%; background:#cde9ef; transition:transform .18s; }
+  .switch.on .track{ background:linear-gradient(140deg,var(--aqua-2),var(--aqua)); }
+  .switch.on .track::after{ transform:translateX(17px); background:#052029; }
+
+  /* HERO */
+  .hero{
+    position:relative; overflow:hidden; margin-top:14px;
+    border-radius:26px; border:1px solid var(--line); background:var(--card-2);
+    box-shadow:var(--shadow); padding:22px 22px 20px; min-height:150px;
+  }
+  .hero .water{ position:absolute; left:0; right:0; bottom:0; height:0%; z-index:0;
+    background:linear-gradient(180deg, rgba(52,224,232,.30), rgba(11,92,106,.5)); transition:height .8s linear; }
+  .hero .water svg{ position:absolute; top:-13px; left:0; width:200%; height:16px; }
+  .hero .water .w1{ animation:wave 7s linear infinite; }
+  .hero .water .w2{ animation:wave 11s linear infinite reverse; opacity:.6; }
+  @keyframes wave{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .hero > *{ position:relative; z-index:1; }
+  .eyebrow{ font-size:10.5px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--aqua-2); }
+  .eyebrow.hot{ color:var(--coral-2); }
+  .hbig{ font-size:60px; line-height:.92; font-weight:700; margin:10px 0 2px; }
+  .harrow{ font-size:21px; font-weight:700; color:var(--muted); margin-left:8px; }
+  .hsub{ font-size:14px; font-weight:600; color:var(--ink); margin-top:8px; }
+  .hsub b{ color:var(--aqua-2); }
+  .hsub .hot{ color:var(--coral-2); }
+  .hmeta{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .tagdot{ display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--muted);
+    background:rgba(255,255,255,.05); border:1px solid var(--line); padding:6px 11px; border-radius:11px; }
+  .empty-h{ display:flex; align-items:center; gap:14px; padding:6px 0; }
+  .empty-h .shell-em{ font-size:34px; } .empty-h .txt{ font-size:15px; font-weight:700; color:var(--ink); }
+  .empty-h .txt small{ display:block; font-size:12px; font-weight:600; color:var(--muted); margin-top:3px; }
+
+  .hero.now-card{ border-color:rgba(255,122,92,.4); }
+  .hero.now-card .eyebrow{ color:var(--coral-2); }
+
+  /* board */
+  .boardhead{ display:flex; align-items:baseline; justify-content:space-between; margin:24px 2px 11px; }
+  .boardhead h2{ font-size:16px; font-weight:800; letter-spacing:-.01em; margin:0; }
+  .boardhead span{ font-size:11px; font-weight:700; color:var(--faint); }
+  .board{ display:flex; flex-direction:column; gap:9px; }
+
+  .row{
+    position:relative; overflow:hidden; display:grid; grid-template-columns:64px 1fr auto; align-items:center; gap:12px;
+    padding:13px 15px 13px 17px; border-radius:var(--r);
+    background:var(--card); border:1px solid var(--line); transition:opacity .3s, border-color .25s, background .25s;
+  }
+  .row::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--faint); transition:background .25s; }
+  .row .prog{ position:absolute; left:0; bottom:0; height:3px; width:0%; background:linear-gradient(90deg,var(--coral),var(--coral-2)); box-shadow:0 0 10px var(--coral); transition:width 1s linear; }
+  .rail{ display:flex; flex-direction:column; line-height:1; }
+  .t1{ font-size:21px; font-weight:700; }
+  .t2{ font-size:12px; font-weight:600; color:var(--faint); margin-top:4px; }
+  .mid{ min-width:0; }
+  .who{ font-size:18px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rmeta{ display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:5px; }
+  .rmeta span{ font-size:11.5px; font-weight:700; color:var(--muted); }
+  .rmeta .free{ color:var(--faint); }
+  .tag{ flex:none; font-size:11px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:7px 11px; border-radius:11px; white-space:nowrap;
+    background:rgba(255,255,255,.05); border:1px solid var(--line); color:var(--muted); text-align:center; min-width:64px; }
+
+  .row.s-now::before{ background:var(--coral); }
+  .row.s-now{ border-color:rgba(255,122,92,.4); background:linear-gradient(100deg, rgba(255,122,92,.1), var(--card)); }
+  .row.s-now .tag{ color:#06212b; background:linear-gradient(140deg,var(--coral-2),var(--coral)); border-color:transparent; }
+  .row.s-now .who{ color:#fff; }
+  .row.s-next::before{ background:var(--aqua); }
+  .row.s-next.isnext .tag{ color:#052029; background:linear-gradient(140deg,var(--aqua-2),var(--aqua)); border-color:transparent; }
+  .row.s-done{ opacity:.42; }
+  .row.s-done::before{ background:var(--faint); }
+  .row.lunch::before{ background:var(--violet); }
+  .row.lunch .who{ color:var(--violet); font-weight:700; }
+  .row.dim{ opacity:.4; }
+  .row.mineglow{ border-color:rgba(52,224,232,.5); box-shadow:0 0 0 1px rgba(52,224,232,.25), 0 10px 28px -16px var(--aqua); }
+
+  .empty-board{ text-align:center; padding:46px 20px; border-radius:var(--r); border:1px dashed var(--line); background:rgba(255,255,255,.02); }
+  .empty-board .e1{ font-size:30px; } .empty-board .e2{ font-size:14px; font-weight:800; margin-top:10px; }
+  .empty-board .e3{ font-size:12px; font-weight:600; color:var(--muted); margin-top:5px; }
+
+  /* connect sheet */
+  .sheet{ position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; background:rgba(2,12,18,.6); backdrop-filter:blur(4px); }
+  .sheet[hidden]{ display:none; }
+  .panel{ width:100%; max-width:560px; background:linear-gradient(180deg,#0a3140,#072733); border:1px solid var(--line); border-bottom:0;
+    border-radius:24px 24px 0 0; padding:24px 22px calc(28px + env(safe-area-inset-bottom)); box-shadow:0 -20px 50px -20px #000; animation:up .25s ease; }
+  @keyframes up{ from{transform:translateY(24px); opacity:.6} to{transform:translateY(0); opacity:1} }
+  .panel h3{ margin:0 0 4px; font-size:18px; font-weight:800; }
+  .panel p.lead{ margin:0 0 16px; font-size:12.5px; color:var(--muted); font-weight:600; }
+  .panel ol{ margin:0; padding:0; list-style:none; counter-reset:s; display:flex; flex-direction:column; gap:11px; }
+  .panel li{ counter-increment:s; position:relative; padding-left:38px; font-size:13px; font-weight:600; color:var(--ink); line-height:1.45; }
+  .panel li::before{ content:counter(s); position:absolute; left:0; top:-1px; width:26px; height:26px; border-radius:9px; display:grid; place-items:center;
+    font-family:'Space Grotesk',monospace; font-weight:700; font-size:13px; color:#052029; background:linear-gradient(140deg,var(--aqua-2),var(--aqua)); }
+  .panel li b{ color:var(--aqua-2); } .panel code{ font-family:'Space Grotesk',monospace; font-size:12px; background:rgba(255,255,255,.08); padding:2px 6px; border-radius:6px; }
+  .panel .close{ margin-top:20px; width:100%; cursor:pointer; font:inherit; font-weight:800; font-size:14px; padding:13px; border-radius:14px; border:0; color:#052029; background:linear-gradient(140deg,var(--aqua-2),var(--aqua)); }
+
+  @media (min-width:560px){ .hbig{ font-size:72px; } }
+  /* bell + avisos */
+  .bell{ flex:none; width:38px; height:38px; border-radius:12px; cursor:pointer; font-size:17px; display:grid; place-items:center;
+    background:rgba(255,255,255,.05); border:1px solid var(--line); color:var(--ink); transition:transform .12s, background .15s, box-shadow .15s; }
+  .bell:active{ transform:scale(.92); }
+  .bell.on{ background:linear-gradient(140deg,var(--aqua-2),var(--aqua)); border-color:transparent; box-shadow:0 8px 20px -10px var(--aqua); }
+  .bell:focus-visible{ outline:2px solid var(--aqua-2); outline-offset:2px; }
+
+  .optrow{ margin:8px 0 16px; }
+  .leadrow{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 18px; font-size:13px; font-weight:700; color:var(--muted); }
+  .leadbtns{ display:flex; gap:7px; }
+  .leadbtns button{ cursor:pointer; font:inherit; font-weight:800; font-size:12px; padding:8px 12px; border-radius:11px; color:var(--muted);
+    background:rgba(255,255,255,.05); border:1px solid var(--line); transition:background .15s, color .15s; }
+  .leadbtns button.sel{ color:#052029; background:linear-gradient(140deg,var(--aqua-2),var(--aqua)); border-color:transparent; }
+  .ghost{ width:100%; cursor:pointer; font:inherit; font-weight:800; font-size:13px; padding:12px; border-radius:13px;
+    color:var(--aqua-2); background:rgba(52,224,232,.08); border:1px solid rgba(52,224,232,.32); }
+  .hint{ font-size:11.5px; color:var(--faint); font-weight:600; margin:12px 2px 0; line-height:1.45; }
+
+  /* alarm takeover */
+  .alarm{ position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:24px;
+    background:rgba(3,14,20,.8); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); animation:fadein .2s ease; }
+  .alarm[hidden]{ display:none; }
+  .alarm-card{ width:100%; max-width:420px; text-align:center; padding:36px 26px 26px; border-radius:28px;
+    background:linear-gradient(180deg,#0d4253,#08303f); border:2px solid var(--coral);
+    box-shadow:0 0 0 0 rgba(255,122,92,.55), 0 30px 70px -22px #000; animation:apulseC 1.1s ease-out infinite; }
+  .alarm-card.aqua{ border-color:var(--aqua); animation:apulseA 1.1s ease-out infinite; }
+  @keyframes apulseC{ 0%{box-shadow:0 0 0 0 rgba(255,122,92,.55),0 30px 70px -22px #000} 70%{box-shadow:0 0 0 20px rgba(255,122,92,0),0 30px 70px -22px #000} 100%{box-shadow:0 0 0 0 rgba(255,122,92,0),0 30px 70px -22px #000} }
+  @keyframes apulseA{ 0%{box-shadow:0 0 0 0 rgba(52,224,232,.5),0 30px 70px -22px #000} 70%{box-shadow:0 0 0 20px rgba(52,224,232,0),0 30px 70px -22px #000} 100%{box-shadow:0 0 0 0 rgba(52,224,232,0),0 30px 70px -22px #000} }
+  .alarm-kicker{ font-size:12px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--coral-2); }
+  .alarm-card.aqua .alarm-kicker{ color:var(--aqua-2); }
+  .alarm-time{ font-size:74px; line-height:1; font-weight:700; margin:12px 0 8px; }
+  .alarm-sub{ font-size:16px; font-weight:700; color:var(--ink); }
+  .alarm-ok{ margin-top:24px; width:100%; cursor:pointer; font:inherit; font-weight:800; font-size:15px; padding:14px; border-radius:15px;
+    border:0; color:#06212b; background:linear-gradient(140deg,var(--coral-2),var(--coral)); }
+  .alarm-card.aqua .alarm-ok{ color:#052029; background:linear-gradient(140deg,var(--aqua-2),var(--aqua)); }
+  @keyframes fadein{ from{opacity:0} to{opacity:1} }
+
+  @media (max-width:390px){
+    .clock{ font-size:16px; } .clock span{ display:none; }
+    .pill{ padding:6px 9px; font-size:10px; }
+    .bell{ width:34px; height:34px; font-size:16px; }
+    .bname{ font-size:14px; }
+    .right{ gap:8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="aura"><b></b><b></b></div>
+
+<header class="bar">
+  <div class="barwrap">
+    <div class="brand">
+      <div class="logo">🐠</div>
+      <div>
+        <div class="bname">Acuario Valparaíso</div>
+        <div class="bsub">Recorridos en vivo</div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="clock num" id="clock" aria-label="Hora actual">--:--<span>:--</span></div>
+      <div class="pill" id="pill" role="status" aria-live="polite"><span class="dot"></span><span id="pillTxt">Conectando…</span></div>
+      <button class="bell" id="bell" type="button" aria-label="Avisos">🔔</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <div class="section-label">¿Quién eres?</div>
+  <nav class="guides" id="guides" aria-label="Selecciona tu nombre"></nav>
+
+  <div class="mine" id="mineRow" hidden>
+    <div class="switch" id="mineSw" role="switch" aria-checked="false" tabindex="0">
+      <span class="track"></span><span>Mostrar solo mis recorridos</span>
+    </div>
+  </div>
+
+  <section class="hero" id="hero" aria-live="polite"></section>
+
+  <div class="boardhead">
+    <h2>Tablero de recorridos</h2>
+    <span id="boardMeta"></span>
+  </div>
+  <section class="board" id="board"></section>
+</main>
+
+
+<div class="sheet" id="alertSheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Avisos de recorrido">
+    <h3>Avisos de recorrido</h3>
+    <p class="lead">Te avisamos antes de que empiece tu recorrido — con sonido, notificación y aviso en pantalla.</p>
+    <div class="optrow">
+      <div class="switch" id="alertSw" role="switch" aria-checked="false" tabindex="0">
+        <span class="track"></span><span>Activar avisos en este teléfono</span>
+      </div>
+    </div>
+    <div class="leadrow">
+      <span>Avisarme antes</span>
+      <div class="leadbtns" id="leadBtns">
+        <button data-m="5" type="button">5 min</button>
+        <button data-m="10" type="button">10 min</button>
+        <button data-m="15" type="button">15 min</button>
+      </div>
+    </div>
+    <button class="ghost" id="testBtn" type="button">🔔 Probar aviso</button>
+    <p class="hint" id="alertHint"></p>
+    <button class="close" id="closeAlert" type="button">Listo</button>
+  </div>
+</div>
+
+<div class="alarm" id="alarm" hidden>
+  <div class="alarm-card" id="alarmCard">
+    <div class="alarm-kicker" id="alarmKick">Tu recorrido</div>
+    <div class="alarm-time num" id="alarmTime">--:--</div>
+    <div class="alarm-sub" id="alarmSub"></div>
+    <button class="alarm-ok" id="alarmOk" type="button">Entendido</button>
+  </div>
+</div>
+
+<script type="module">
+(() => {
+  "use strict";
+  const GUIDES = ["Coni","Teru","Maqui","Maca","Ignacio","Javier","Scarlett","Yessa"];
+  const CFG  = window.AQUA_SYNC || {};
+  const ROOM = CFG.room || "acuario-valpo";
+  const hasFB = !!(CFG.firebaseConfig && CFG.firebaseConfig.databaseURL);
+  const TOURS = "av_tours_v4", LUNCH = "av_guide_lunches_v1";
+
+  // ── state ──
+  let board = { tours: [], lunches: [], updatedAt: 0 };
+  let picked   = localStorage.getItem("aqua_pick") || "Todos";
+  let onlyMine = localStorage.getItem("aqua_onlymine") === "1";
+  let gotReal  = false;
+  let fbConn   = false;
+  let mode     = "demo";      // demo | local | live
+  let heroSig  = "";          // to know when to rebuild hero structure
+  // alerts
+  let alertsOn = localStorage.getItem("aqua_alerts") === "1";
+  let leadMin  = Number(localStorage.getItem("aqua_lead") || 5);
+  let audioCtx = null;
+  const today  = new Date().toISOString().slice(0,10);
+  const notified = loadNotified();   // ids of alerts already fired (per day)
+  const seen   = new Set();          // tour keys already seen (for "new" detection)
+  let seeded   = false;
+
+  // ── helpers ──
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, "0");
+  const midnight = () => { const d = new Date(); d.setHours(0,0,0,0); return d.getTime(); };
+  const nowMin = () => (Date.now() - midnight()) / 60000;
+  const hhmmToMin = (s) => { if(!s || String(s).indexOf(":")<0) return 0; const [h,m]=s.split(":").map(Number); return h*60+m; };
+  const minToHHMM = (m) => { m=Math.max(0,Math.round(m)); return pad(Math.floor(m/60)%24)+":"+pad(m%60); };
+  const arr = (x) => Array.isArray(x) ? x : (x && typeof x==="object" ? Object.values(x) : []);
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  function items(){
+    const list = [];
+    for(const t of board.tours){
+      if(!t || !t.startTime) continue;
+      const s = hhmmToMin(t.startTime), e = hhmmToMin(t.endTime || minToHHMM(s+30));
+      list.push({ type:"tour", key:"t|"+t.guide+"|"+t.startTime, guide:t.guide||"—", s, e, sh:t.startTime, eh:(t.endTime||minToHHMM(s+30)), people:Number(t.quantity||0) });
+    }
+    for(const l of board.lunches){
+      if(!l || !l.startTime) continue;
+      const s = hhmmToMin(l.startTime), e = hhmmToMin(l.endTime || minToHHMM(s+30));
+      list.push({ type:"lunch", key:"l|"+l.guide+"|"+l.startTime, guide:l.guide||"—", s, e, sh:l.startTime, eh:(l.endTime||minToHHMM(s+30)), people:0 });
+    }
+    list.sort((a,b) => a.s-b.s || (a.type===b.type?0:(a.type==="tour"?-1:1)) || a.guide.localeCompare(b.guide));
+    return list;
+  }
+  const statusOf = (it, now) => it.e<=now ? "done" : (it.s<=now ? "now" : "next");
+  const ceilMin = (x) => Math.max(0, Math.ceil(x));
+
+  // ── data in ──
+  function applyBoard(data, src){
+    if(!data) return;
+    board = { tours: arr(data.tours), lunches: arr(data.lunches), updatedAt: data.updatedAt || Date.now() };
+    gotReal = true;
+    if(mode !== "live") mode = src;          // FB("live") wins over local
+    if(src === "live") mode = "live";
+    hideBanner();
+    buildAll();
+    checkNewAssignments(nowMin());
+  }
+
+  // ── demo (only if nothing real arrives) ──
+  function demoBoard(){
+    const r5 = (m) => Math.round(m/5)*5;
+    const base = nowMin();
+    const at = (off) => minToHHMM(r5(base+off));
+    return {
+      tours: [
+        { guide:"Teru",   startTime:at(-42), endTime:at(-12), quantity:5 },
+        { guide:"Coni",   startTime:at(-12), endTime:at(18),  quantity:6 },
+        { guide:"Maqui",  startTime:at(20),  endTime:at(50),  quantity:4 },
+        { guide:"Javier", startTime:at(48),  endTime:at(78),  quantity:8 },
+        { guide:"Scarlett",startTime:at(80), endTime:at(110), quantity:3 }
+      ],
+      lunches: [ { guide:"Maca", startTime:at(30), endTime:at(60) } ],
+      updatedAt: Date.now()
+    };
+  }
+
+  // ════════ RENDER ════════
+  function renderChips(){
+    const g = $("guides");
+    const names = ["Todos", ...GUIDES];
+    g.innerHTML = names.map(n =>
+      `<button class="chip${n===picked?' active':''}" data-g="${esc(n)}" type="button">${esc(n)}</button>`
+    ).join("");
+    g.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+      picked = b.dataset.g; localStorage.setItem("aqua_pick", picked);
+      g.querySelectorAll(".chip").forEach(x => x.classList.toggle("active", x.dataset.g===picked));
+      const active = g.querySelector(".chip.active"); if(active) active.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"});
+      heroSig = ""; buildAll();
+    }));
+  }
+
+  function buildAll(){
+    const specific = picked !== "Todos";
+    $("mineRow").hidden = !specific;
+    $("mineSw").classList.toggle("on", specific && onlyMine);
+    $("mineSw").setAttribute("aria-checked", String(specific && onlyMine));
+    heroSig = ""; // force hero rebuild on data change
+    buildBoard();
+    tick();       // immediately fill time-based parts (hero built inside)
+  }
+
+  function buildBoard(){
+    const board$ = $("board");
+    const meta$  = $("boardMeta");
+    let list = items();
+    if(picked!=="Todos" && onlyMine) list = list.filter(it => it.guide===picked);
+    list = list.slice().reverse(); // próximos/en curso arriba, terminados abajo
+
+    const now = nowMin();
+    const total = list.length;
+    const live  = list.filter(it => statusOf(it,now)==="now").length;
+    meta$.textContent = total ? (live? `${live} en curso · ${total} hoy` : `${total} hoy`) : "";
+
+    if(!total){
+      board$.innerHTML = `<div class="empty-board">
+        <div class="e1">🪼</div>
+        <div class="e2">${picked!=="Todos"&&onlyMine ? "No tienes recorridos por ahora" : "Aún no hay recorridos"}</div>
+        <div class="e3">Aparecerán aquí apenas la caja venda entradas.</div>
+      </div>`;
+      return;
+    }
+
+    board$.innerHTML = list.map(it => {
+      const mine = (picked!=="Todos" && it.guide===picked);
+      const dim  = (picked!=="Todos" && !onlyMine && it.guide!==picked);
+      const cls  = [
+        "row", it.type==="lunch"?"lunch":"",
+        mine?"mineglow":"", dim?"dim":""
+      ].filter(Boolean).join(" ");
+      const left = `<div class="rail"><span class="t1 num">${esc(it.sh)}</span><span class="t2 num">${esc(it.eh)}</span></div>`;
+      const who  = it.type==="lunch" ? "Colación" : esc(it.guide);
+      const sub  = it.type==="lunch"
+        ? `<span>🥪 ${esc(it.guide)}</span>`
+        : `<span>👥 ${it.people} ${it.people===1?"persona":"personas"}</span><span class="free">libre ${minToHHMM(it.e+15)}</span>`;
+      return `<article class="${cls}" data-key="${esc(it.key)}" data-s="${it.s}" data-e="${it.e}">
+        ${left}
+        <div class="mid"><div class="who">${who}</div><div class="rmeta">${sub}</div></div>
+        <div class="tag" data-tag>·</div>
+        <div class="prog" data-prog></div>
+      </article>`;
+    }).join("");
+  }
+
+  // per-second live updates (no innerHTML rebuild → animations persist)
+  function tick(){
+    const now = nowMin();
+
+    // clock
+    const d = new Date();
+    $("clock").innerHTML = `${pad(d.getHours())}:${pad(d.getMinutes())}<span>:${pad(d.getSeconds())}</span>`;
+
+    // connection pill
+    paintPill();
+
+    // next departure key (within currently displayed list)
+    const rows = Array.from(document.querySelectorAll("#board .row"));
+    let nextKey = null, nextS = Infinity;
+    rows.forEach(r => { const s=+r.dataset.s, e=+r.dataset.e; if(s>now && s<nextS){ nextS=s; nextKey=r.dataset.key; } });
+
+    rows.forEach(r => {
+      const s=+r.dataset.s, e=+r.dataset.e;
+      const st = e<=now ? "done" : (s<=now ? "now" : "next");
+      r.classList.toggle("s-now",  st==="now");
+      r.classList.toggle("s-next", st==="next");
+      r.classList.toggle("s-done", st==="done");
+      r.classList.toggle("isnext", r.dataset.key===nextKey);
+      const tag = r.querySelector("[data-tag]");
+      const prog = r.querySelector("[data-prog]");
+      if(st==="now"){ tag.textContent="Ahora"; prog.style.width = Math.min(100, Math.max(0, (now-s)/(e-s)*100)).toFixed(1)+"%"; }
+      else if(st==="done"){ tag.textContent="Listo"; prog.style.width="0%"; }
+      else { tag.textContent = r.dataset.key===nextKey ? "Próximo" : "en "+ceilMin(s-now)+"m"; prog.style.width="0%"; }
+    });
+
+    buildOrUpdateHero(now);
+    checkAlerts(now);
+  }
+
+  function buildOrUpdateHero(now){
+    const hero = $("hero");
+    if(picked==="Todos"){
+      const all = items();
+      const cur = all.filter(it => it.type==="tour" && it.s<=now && now<it.e);
+      const nxt = all.filter(it => it.type==="tour" && it.s>now).sort((a,b)=>a.s-b.s)[0];
+      const sig = "todos|"+cur.length+"|"+(nxt?nxt.key:"-");
+      if(sig!==heroSig){
+        heroSig = sig; hero.className = "hero"; hero.querySelector(".water")?.remove();
+        const names = cur.map(c=>esc(c.guide)).join(" · ");
+        hero.innerHTML = `
+          <div class="eyebrow${cur.length?' hot':''}">${cur.length? "En recorrido ahora" : "Todo en calma"}</div>
+          <div class="hbig num">${cur.length}</div>
+          <div class="hsub">${cur.length ? `guía${cur.length>1?'s':''}: <b>${names}</b>` : "Ningún recorrido en curso"}</div>
+          <div class="hmeta">
+            <span class="tagdot">⛵ Próxima salida: <b style="color:var(--aqua-2)">&nbsp;${nxt? esc(nxt.sh) : "—"}</b>${nxt?` · ${esc(nxt.guide)}`:""}</span>
+          </div>`;
+      }
+      return;
+    }
+
+    // specific guide
+    const mine = items().filter(it => it.guide===picked);
+    const cur  = mine.find(it => it.s<=now && now<it.e);
+    const nxt  = mine.filter(it => it.s>now).sort((a,b)=>a.s-b.s)[0];
+    const sig  = picked+"|"+(cur?("cur:"+cur.key):(nxt?("nxt:"+nxt.key):"none"));
+
+    if(sig!==heroSig){
+      heroSig = sig;
+      if(cur){
+        hero.className = "hero now-card";
+        const ppl = cur.type==="lunch" ? "Colación" : `${cur.people} ${cur.people===1?"persona":"personas"}`;
+        hero.innerHTML = `
+          <div class="water" id="hWater"><svg viewBox="0 0 240 16" preserveAspectRatio="none"><path class="w1" d="M0 8 C 30 2 60 14 120 8 S 210 2 240 8 V16 H0 Z" fill="rgba(52,224,232,.35)"/><path class="w2" d="M0 9 C 40 4 70 15 120 9 S 200 4 240 9 V16 H0 Z" fill="rgba(103,232,249,.3)"/></svg></div>
+          <div class="eyebrow hot">${cur.type==="lunch"?"Tu colación · en curso":"Tu recorrido · en curso"}</div>
+          <div><span class="hbig num">${esc(cur.sh)}</span><span class="harrow num">→ ${esc(cur.eh)}</span></div>
+          <div class="hsub"><span class="hot" id="hCount">·</span></div>
+          <div class="hmeta"><span class="tagdot">${cur.type==="lunch"?"🥪":"👥"} ${ppl}</span>${cur.type==="tour"?`<span class="tagdot">🌊 Libre desde ${minToHHMM(cur.e+15)}</span>`:""}</div>`;
+      } else if(nxt){
+        hero.className = "hero";
+        const ppl = nxt.type==="lunch" ? "Colación" : `${nxt.people} ${nxt.people===1?"persona":"personas"}`;
+        hero.innerHTML = `
+          <div class="eyebrow">${nxt.type==="lunch"?"Tu próxima colación":"Tu próximo recorrido"}</div>
+          <div><span class="hbig num">${esc(nxt.sh)}</span><span class="harrow num">→ ${esc(nxt.eh)}</span></div>
+          <div class="hsub"><b id="hCount">·</b></div>
+          <div class="hmeta"><span class="tagdot">${nxt.type==="lunch"?"🥪":"👥"} ${ppl}</span></div>`;
+      } else {
+        hero.className = "hero";
+        hero.innerHTML = `
+          <div class="eyebrow">${esc(picked)}</div>
+          <div class="empty-h"><span class="shell-em">🐚</span><span class="txt">Sin recorridos próximos<small>Aprovecha la pausa — aparecerán aquí en cuanto se vendan entradas.</small></span></div>`;
+      }
+    }
+
+    // live bits (every tick, no rebuild)
+    if(cur){
+      const c = $("hCount");
+      if(c) c.textContent = `Termina en ${ceilMin(cur.e-now)} min`;
+      const w = $("hWater");
+      if(w) w.style.height = Math.min(100, Math.max(0,(now-cur.s)/(cur.e-cur.s)*100)).toFixed(1)+"%";
+    } else if(nxt){
+      const c = $("hCount");
+      if(c){ const m = ceilMin(nxt.s-now); c.textContent = m<=1 ? "Comienza ya" : `Comienza en ${m} min`; }
+    }
+  }
+
+  function paintPill(){
+    const p = $("pill"), t = $("pillTxt");
+    p.classList.remove("live","local","warn");
+    if(fbConn){ p.classList.add("live"); t.textContent="En vivo"; }
+    else if(mode==="local"){ p.classList.add("local"); t.textContent="Local"; }
+    else if(mode==="demo"){ t.textContent="Demo"; }
+    else { p.classList.add("warn"); t.textContent= hasFB ? "Conectando…" : "Sin conexión"; }
+  }
+
+  // ── sin panel de conexión para guías ──
+  function hideBanner(){}
+
+  // ── mine toggle ──
+  const toggleMine = () => {
+    onlyMine = !onlyMine; localStorage.setItem("aqua_onlymine", onlyMine?"1":"0");
+    $("mineSw").classList.toggle("on", onlyMine); $("mineSw").setAttribute("aria-checked", String(onlyMine));
+    heroSig=""; buildBoard(); tick();
+  };
+  $("mineSw").addEventListener("click", toggleMine);
+  $("mineSw").addEventListener("keydown", (e) => { if(e.key===" "||e.key==="Enter"){ e.preventDefault(); toggleMine(); } });
+
+  // ── local channel (same browser / same origin) ──
+  if("BroadcastChannel" in window){
+    const bc = new BroadcastChannel("acuario-sync");
+    bc.onmessage = (ev) => applyBoard(ev.data, "local");
+  }
+  window.addEventListener("storage", (e) => {
+    if(e.key===TOURS || e.key===LUNCH){
+      try{
+        applyBoard({ tours: JSON.parse(localStorage.getItem(TOURS)||"[]"), lunches: JSON.parse(localStorage.getItem(LUNCH)||"[]"), updatedAt: Date.now() }, "local");
+      }catch(_){}
+    }
+  });
+
+  // ── firebase (cross-device) ──
+  async function connectFirebase(){
+    try{
+      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+      const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+      const db = getDatabase(initializeApp(CFG.firebaseConfig));
+      onValue(ref(db, ".info/connected"), (s) => { fbConn = !!s.val(); paintPill(); });
+      onValue(ref(db, "rooms/"+ROOM+"/board"), (snap) => {
+        const v = snap.val();
+        if(v) applyBoard(v, "live");
+      }, (err) => { console.warn("[AquaSync] read:", err); });
+    }catch(e){ console.warn("[AquaSync] Firebase no disponible:", e); }
+  }
+
+  // ════════════════ AVISOS ════════════════
+  function loadNotified(){
+    try{
+      const raw = JSON.parse(localStorage.getItem("aqua_notified") || "{}");
+      if(raw.date === today && Array.isArray(raw.ids)) return new Set(raw.ids);
+    }catch(_){}
+    return new Set();
+  }
+  function saveNotified(){
+    try{ localStorage.setItem("aqua_notified", JSON.stringify({ date: today, ids: [...notified] })); }catch(_){}
+  }
+
+  function ensureAudio(){
+    try{
+      if(!audioCtx){ const AC = window.AudioContext || window.webkitAudioContext; if(AC) audioCtx = new AC(); }
+      if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    }catch(_){}
+  }
+  function chime(times){
+    if(!audioCtx) return;
+    const seq = [880, 1320, 990], t0 = audioCtx.currentTime;
+    for(let n=0; n<(times||3); n++){
+      seq.forEach((f,i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        const t = t0 + n*0.7 + i*0.16;
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.32, t+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t+0.34);
+        o.connect(g).connect(audioCtx.destination);
+        o.start(t); o.stop(t+0.36);
+      });
+    }
+  }
+
+  function showAlarm(kind, kicker, time, sub){
+    const box = $("alarm");
+    $("alarmCard").classList.toggle("aqua", kind==="aqua");
+    $("alarmKick").textContent = kicker;
+    $("alarmTime").textContent = time;
+    $("alarmSub").textContent  = sub;
+    box.hidden = false;
+    clearTimeout(showAlarm._t);
+    showAlarm._t = setTimeout(() => { box.hidden = true; }, 30000);
+  }
+
+  function notify(kind, kicker, time, sub, title, body){
+    ensureAudio(); chime(3);
+    showAlarm(kind, kicker, time, sub);
+    try{
+      if(("Notification" in window) && Notification.permission === "granted"){
+        const n = new Notification(title, { body: body, tag: title+"-"+time, renotify: true });
+        setTimeout(() => { try{ n.close(); }catch(_){} }, 12000);
+      }
+    }catch(_){}
+  }
+
+  const ppl = (n) => n + " " + (n===1 ? "persona" : "personas");
+
+  // reminders driven by the clock (called every second from tick)
+  function checkAlerts(now){
+    if(!alertsOn) return;
+    let list = items().filter(it => it.type==="tour" && it.s > now-1);
+    if(picked!=="Todos") list = list.filter(it => it.guide===picked);
+    let changed = false;
+    list.forEach(it => {
+      const soonId = "soon|"+it.key, nowId = "now|"+it.key;
+      const who = picked==="Todos" ? " · "+it.guide : "";
+      if(it.s - now <= leadMin && now < it.s && !notified.has(soonId)){
+        notified.add(soonId); changed = true;
+        const m = ceilMin(it.s - now);
+        notify("coral", picked==="Todos" ? "Próxima salida" : "Tu recorrido", it.sh,
+          "Comienza en "+m+" min · "+ppl(it.people)+who,
+          picked==="Todos" ? "Salida "+it.sh+" en "+m+" min" : "Tu recorrido en "+m+" min",
+          it.sh+" · "+ppl(it.people)+who);
+      }
+      if(now >= it.s && now < it.s + 1 && !notified.has(nowId)){
+        notified.add(nowId); notified.add(soonId); changed = true;
+        notify("coral", picked==="Todos" ? "¡Sale ahora!" : "¡Tu recorrido ahora!", it.sh,
+          ppl(it.people)+who,
+          picked==="Todos" ? "¡Sale "+it.sh+"!" : "¡Tu recorrido ahora!",
+          it.sh+" · "+ppl(it.people)+who);
+      }
+    });
+    if(changed) saveNotified();
+  }
+
+  // newly assigned tours (called from applyBoard on every data update)
+  function checkNewAssignments(now){
+    const cur = items().filter(it => it.type==="tour");
+    if(!seeded){ cur.forEach(it => seen.add(it.key)); seeded = true; return; }
+    const fresh = cur.filter(it => !seen.has(it.key));
+    cur.forEach(it => seen.add(it.key));
+    if(!alertsOn || !fresh.length) return;
+    let changed = false;
+    fresh.forEach(it => {
+      if(it.s <= now) return;
+      if(picked!=="Todos" && it.guide!==picked) return;
+      const newId = "new|"+it.key;
+      if(notified.has(newId)) return;
+      notified.add(newId); changed = true;
+      if(it.s - now <= leadMin) notified.add("soon|"+it.key);
+      const m = ceilMin(it.s - now), who = picked==="Todos" ? " · "+it.guide : "";
+      notify("aqua", "Nuevo recorrido", it.sh, "En "+m+" min · "+ppl(it.people)+who,
+        picked==="Todos" ? "Nuevo recorrido "+it.sh : "Nuevo recorrido asignado",
+        it.sh+" · en "+m+" min · "+ppl(it.people)+who);
+    });
+    if(changed) saveNotified();
+  }
+
+  // ── avisos UI ──
+  function paintBell(){
+    $("bell").classList.toggle("on", alertsOn);
+    $("alertSw").classList.toggle("on", alertsOn);
+    $("alertSw").setAttribute("aria-checked", String(alertsOn));
+    $("leadBtns").querySelectorAll("button").forEach(b => b.classList.toggle("sel", Number(b.dataset.m)===leadMin));
+  }
+  function updateHint(){
+    const isiOS = /iPad|iPhone|iPod/.test(navigator.userAgent || "");
+    const noNotif = !("Notification" in window);
+    const denied = ("Notification" in window) && Notification.permission === "denied";
+    let msg = "Mantén esta página abierta (puede estar en segundo plano) para recibir los avisos.";
+    if(denied) msg = "Las notificaciones están bloqueadas aquí, pero igual sonará y verás el aviso en pantalla. Puedes reactivarlas en los permisos del sitio.";
+    else if(isiOS || noNotif) msg = "En iPhone llegan el sonido y el aviso en pantalla. Para notificaciones del sistema, agrega la página a la pantalla de inicio.";
+    $("alertHint").textContent = msg;
+  }
+  async function enableAlerts(){
+    ensureAudio();
+    if(("Notification" in window) && Notification.permission === "default"){ try{ await Notification.requestPermission(); }catch(_){} }
+    alertsOn = true; localStorage.setItem("aqua_alerts","1");
+    paintBell(); updateHint(); chime(1);
+  }
+  function disableAlerts(){ alertsOn = false; localStorage.setItem("aqua_alerts","0"); paintBell(); }
+
+  function initAlertsUI(){
+    $("bell").addEventListener("click", () => { $("alertSheet").hidden = false; updateHint(); });
+    $("alertSw").addEventListener("click", () => { alertsOn ? disableAlerts() : enableAlerts(); });
+    $("leadBtns").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if(!b) return;
+      leadMin = Number(b.dataset.m); localStorage.setItem("aqua_lead", String(leadMin)); paintBell();
+    });
+    $("testBtn").addEventListener("click", () => {
+      if(!alertsOn) enableAlerts(); else ensureAudio();
+      notify("aqua", "Prueba de aviso", "✓", "Si suena y ves esto, los avisos funcionan", "Prueba de aviso", "Los avisos están funcionando ✅");
+    });
+    $("closeAlert").addEventListener("click", () => { $("alertSheet").hidden = true; });
+    $("alertSheet").addEventListener("click", (e) => { if(e.target===$("alertSheet")) $("alertSheet").hidden = true; });
+    $("alarmOk").addEventListener("click", () => { $("alarm").hidden = true; });
+    $("alarm").addEventListener("click", (e) => { if(e.target===$("alarm")) $("alarm").hidden = true; });
+    paintBell();
+  }
+
+  // ── boot ──
+  renderChips();
+  initAlertsUI();
+  buildAll();
+  setInterval(tick, 1000);
+  document.addEventListener("click", ensureAudio, { once:true });
+  document.addEventListener("touchstart", ensureAudio, { once:true });
+
+  if(hasFB) connectFirebase();
+
+  // demo fallback if nothing real shows up
+  setTimeout(() => {
+    if(!gotReal){
+      board = demoBoard(); mode = "demo"; heroSig=""; buildBoard(); tick();
+    }
+  }, 1800);
+})();
+</script>
+</body>
+</html>

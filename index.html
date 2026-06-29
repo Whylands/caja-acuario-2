@@ -945,11 +945,18 @@
     for(let j=0;j<=gridH;j++){ ctx.beginPath(); ctx.moveTo(0,j*cell); ctx.lineTo(w,j*cell); ctx.stroke(); }
     g.fish.forEach(f=>drawRetroFish(ctx, f.x*cell, f.y*cell, cell, f.kind==='bonus'));
     ctx.fillStyle = '#26330a';
-    g.eel.forEach((p,i)=>{
-      const x=p.x*cell, y=p.y*cell;
-      if(i===0){ pixelRect(ctx,x+3,y+3,cell-6,cell-6); pixelRect(ctx,x+cell-5,y+4,3,3); pixelRect(ctx,x+cell-5,y+cell-7,3,3); }
-      else { pixelRect(ctx,x+5,y+6,cell-10,cell-12); pixelRect(ctx,x+6,y+4,cell-12,3); pixelRect(ctx,x+6,y+cell-7,cell-12,3); }
-    });
+    g.eel.forEach((p)=>{ const x=p.x*cell, y=p.y*cell; pixelRect(ctx, x+1, y+1, cell-2, cell-2); });
+    const _h = g.eel[0];
+    if(_h){
+      const hx=_h.x*cell, hy=_h.y*cell, dx=(g.dir&&g.dir.x)||0, dy=(g.dir&&g.dir.y)||0;
+      const es=Math.max(2, Math.floor(cell*0.2));
+      const fx=hx+cell/2+dx*cell*0.18, fy=hy+cell/2+dy*cell*0.18;
+      const perpX=(dy!==0)?cell*0.22:0, perpY=(dx!==0)?cell*0.22:0;
+      ctx.fillStyle='#9fca22';
+      pixelRect(ctx, fx+perpX-es/2, fy+perpY-es/2, es, es);
+      pixelRect(ctx, fx-perpX-es/2, fy-perpY-es/2, es, es);
+      ctx.fillStyle='#26330a';
+    }
     if(!g.alive){
       ctx.fillStyle='rgba(159,202,34,.84)'; ctx.fillRect(0,0,w,h);
       ctx.fillStyle='#26330a'; ctx.font='bold 32px monospace'; ctx.textAlign='center'; ctx.fillText('GAME OVER',w/2,h/2-10);

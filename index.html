@@ -262,6 +262,55 @@
   }
 
   @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+  /* ── juego morena ── */
+  .gfab{ position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:50; width:56px; height:56px; border-radius:18px;
+    border:1px solid var(--line); background:linear-gradient(150deg,#0c4f60,#0a3a4a); color:#eafcff; font-size:25px; display:grid; place-items:center;
+    box-shadow:0 14px 30px -10px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08); cursor:pointer; transition:transform .12s; }
+  .gfab:active{ transform:scale(.92); }
+  .gmodal{ position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:14px;
+    background:rgba(2,12,18,.82); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); overflow:auto; }
+  .gmodal[hidden]{ display:none; }
+  .gpanel{ width:100%; max-width:880px; background:#0b2230; border:1px solid var(--line); border-radius:24px; box-shadow:0 30px 70px -22px #000; overflow:hidden; margin:auto; }
+  .ghead{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 18px; background:#082531; border-bottom:1px solid var(--line); }
+  .gtitle{ font-size:18px; font-weight:800; color:#eafcff; }
+  .gsubtitle{ font-size:11px; font-weight:700; color:var(--muted); margin-top:2px; }
+  .gclose{ width:38px; height:38px; flex:none; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.06); color:#eafcff; font-size:16px; cursor:pointer; }
+  .gbody{ display:grid; grid-template-columns:1fr; gap:14px; padding:16px; }
+  @media (min-width:720px){ .gbody{ grid-template-columns:1fr 280px; align-items:start; } }
+  .gstage{ display:flex; flex-direction:column; gap:12px; }
+  .gbezel{ background:#2f3542; border-radius:20px; padding:12px; box-shadow:inset 0 0 18px rgba(0,0,0,.3); }
+  .gscoreline{ display:flex; align-items:center; justify-content:space-between; font-family:monospace; font-weight:800; color:#26330a; background:#9fca22; border:6px solid #475569; border-bottom:0; border-radius:14px 14px 0 0; padding:8px 12px; font-size:20px; }
+  #gcanvas{ display:block; width:100%; height:auto; border:5px solid #26330a; border-top:0; border-radius:0 0 10px 10px; background:#9fca22; image-rendering:pixelated; touch-action:none; }
+  .gdpad{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:240px; margin:0 auto; width:100%; }
+  .gbtn{ border:0; border-radius:16px; background:linear-gradient(140deg,#bff36a,#9fca22); color:#26330a; font-size:22px; font-weight:900; padding:14px 0; cursor:pointer; box-shadow:0 6px 0 #6f9018; }
+  .gbtn:active{ transform:translateY(3px); box-shadow:0 3px 0 #6f9018; }
+  .ghint{ text-align:center; font-size:11px; font-weight:700; color:var(--muted); margin:0; }
+  .gside{ display:flex; flex-direction:column; gap:10px; }
+  .gstats{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .gstat{ background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:16px; padding:10px; text-align:center; }
+  .gstat.wide{ grid-column:1 / -1; }
+  .gstat span{ display:block; font-size:9px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; color:var(--aqua-2); }
+  .gstat b{ font-size:20px; font-weight:800; color:#eafcff; }
+  .gplay{ width:100%; border:0; border-radius:14px; padding:13px; font-weight:900; font-size:13px; text-transform:uppercase; letter-spacing:.04em; cursor:pointer; color:#06212b; background:linear-gradient(140deg,#bff36a,#9fca22); }
+  .gnew{ width:100%; border:1px solid var(--line); border-radius:14px; padding:11px; font-weight:800; font-size:12px; text-transform:uppercase; cursor:pointer; color:#eafcff; background:rgba(255,255,255,.06); }
+  .gover{ background:rgba(255,255,255,.06); border:1px solid rgba(191,243,106,.25); border-radius:16px; padding:12px; }
+  .gover[hidden]{ display:none; }
+  .gover-t{ font-size:9px; font-weight:900; text-transform:uppercase; letter-spacing:.16em; color:#bff36a; margin:0 0 8px; }
+  .gover-row{ display:grid; grid-template-columns:1fr auto; gap:8px; }
+  .gselect{ border-radius:12px; background:#06202b; border:1px solid var(--line); color:#eafcff; font-weight:800; font-size:13px; padding:9px 10px; }
+  .gsave{ border:0; border-radius:12px; background:#bff36a; color:#26330a; font-weight:900; font-size:11px; text-transform:uppercase; padding:9px 12px; cursor:pointer; }
+  .gsaved{ font-size:11px; font-weight:800; color:#bff36a; margin:8px 2px 0; min-height:14px; }
+  .glb-wrap{ background:rgba(3,18,24,.5); border:1px solid var(--line); border-radius:16px; padding:12px; }
+  .glb-title{ display:flex; align-items:center; gap:7px; font-size:9px; font-weight:900; text-transform:uppercase; letter-spacing:.16em; color:var(--aqua-2); margin:0 0 8px; }
+  .glb-live{ color:#5d8090; font-size:9px; }
+  .glb{ display:flex; flex-direction:column; gap:5px; max-height:34vh; overflow:auto; }
+  .lb-empty{ font-size:11px; font-weight:700; color:var(--faint); margin:0; }
+  .lb-row{ display:grid; grid-template-columns:28px 1fr auto; align-items:center; gap:8px; background:rgba(255,255,255,.05); border-radius:10px; padding:6px 9px; }
+  .lb-row.me{ background:rgba(52,224,232,.14); border:1px solid rgba(52,224,232,.3); }
+  .lb-rank{ font-size:10px; font-weight:900; color:#bff36a; }
+  .lb-name{ font-size:12px; font-weight:800; color:#eafcff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lb-score{ font-size:13px; font-weight:800; color:#eafcff; }
+
 </style>
 </head>
 <body>
@@ -337,6 +386,56 @@
   </div>
 </div>
 
+<button class="gfab" id="gfab" type="button" aria-label="Jugar Morena">🎮</button>
+
+<div class="gmodal" id="gmodal" hidden>
+  <div class="gpanel">
+    <div class="ghead">
+      <div>
+        <div class="gtitle">🐍 Morena Arcade</div>
+        <div class="gsubtitle">Come peces · no choques contigo · récord compartido</div>
+      </div>
+      <button class="gclose" id="gclose" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="gbody">
+      <div class="gstage">
+        <div class="gbezel">
+          <div class="gscoreline"><span class="num" id="gScore">0000</span><span>🐟 <span id="gSize">3</span></span></div>
+          <canvas id="gcanvas" width="364" height="238"></canvas>
+        </div>
+        <div class="gdpad">
+          <span></span><button class="gbtn" data-d="up" type="button">↑</button><span></span>
+          <button class="gbtn" data-d="left" type="button">←</button>
+          <button class="gbtn" data-d="down" type="button">↓</button>
+          <button class="gbtn" data-d="right" type="button">→</button>
+        </div>
+        <p class="ghint">Desliza sobre el tablero para girar · toca para pausar</p>
+      </div>
+      <div class="gside">
+        <div class="gstats">
+          <div class="gstat"><span>Nivel</span><b id="gLevel">1</b></div>
+          <div class="gstat"><span>Morena</span><b id="gMorena">3</b></div>
+          <div class="gstat wide"><span>Estado</span><b id="gStatus">PAUSADO</b></div>
+        </div>
+        <button class="gplay" id="gPlay" type="button">▶ Continuar</button>
+        <div class="gover" id="gOver" hidden>
+          <p class="gover-t">Guardar récord</p>
+          <div class="gover-row">
+            <select class="gselect" id="gName"></select>
+            <button class="gsave" id="gSave" type="button">Guardar</button>
+          </div>
+          <p class="gsaved" id="gSaved"></p>
+        </div>
+        <div class="glb-wrap">
+          <p class="glb-title">Récords · Top 10 <span class="glb-live" id="gLive">●</span></p>
+          <div class="glb" id="gLB"></div>
+        </div>
+        <button class="gnew" id="gNew" type="button">Nueva partida</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script type="module">
 (() => {
   "use strict";
@@ -358,6 +457,14 @@
   let alertsOn = localStorage.getItem("aqua_alerts") === "1";
   let leadMin  = Number(localStorage.getItem("aqua_lead") || 5);
   let audioCtx = null;
+  // morena game + leaderboard
+  let fbDb = null, fbRefFn = null, fbSetFn = null;
+  let leaderboard = {};
+  let game = null, gTimer = null, gIdle = false, gCell = 14;
+  const G_GRIDW = 26, G_GRIDH = 17;
+  const G_SAVE = "av_morena_save_guias_v1";
+  const LB_LOCAL = "av_morena_lb_local_v1";
+  const SCORE_NAMES = [...GUIDES, "diego"];
   const today  = new Date().toISOString().slice(0,10);
   const notified = loadNotified();   // ids of alerts already fired (per day)
   const seen   = new Set();          // tour keys already seen (for "new" detection)
@@ -626,13 +733,19 @@
   async function connectFirebase(){
     try{
       const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-      const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+      const { getDatabase, ref, onValue, set } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
       const db = getDatabase(initializeApp(CFG.firebaseConfig));
-      onValue(ref(db, ".info/connected"), (s) => { fbConn = !!s.val(); paintPill(); });
+      fbDb = db; fbRefFn = ref; fbSetFn = set;
+      onValue(ref(db, ".info/connected"), (s) => { fbConn = !!s.val(); paintPill(); paintLBLive(); });
       onValue(ref(db, "rooms/"+ROOM+"/board"), (snap) => {
         const v = snap.val();
         if(v) applyBoard(v, "live");
       }, (err) => { console.warn("[AquaSync] read:", err); });
+      onValue(ref(db, "rooms/"+ROOM+"/morena"), (snap) => {
+        const v = snap.val();
+        leaderboard = (v && typeof v === "object") ? v : {};
+        renderLB();
+      }, (err) => { console.warn("[AquaSync] morena:", err); });
     }catch(e){ console.warn("[AquaSync] Firebase no disponible:", e); }
   }
 
@@ -788,9 +901,176 @@
     paintBell();
   }
 
+  // ════════════════ JUEGO: MORENA (Snake) ════════════════
+  function spawnRetroFish(g, gridW, gridH){
+    const occupied = (g?.eel||[]).concat(g?.fish||[]);
+    for(let tries=0; tries<300; tries++){
+      const f = {x:Math.floor(Math.random()*gridW), y:Math.floor(Math.random()*gridH), kind:Math.random()<.18?'bonus':'fish'};
+      if(!occupied.some(p=>p.x===f.x && p.y===f.y)) return f;
+    }
+    return {x:1,y:1,kind:'fish'};
+  }
+  function stepRetroMoray(g, gridW, gridH){
+    g.dir = g.next;
+    const head = g.eel[0];
+    const next = {x:(head.x + g.dir.x + gridW)%gridW, y:(head.y + g.dir.y + gridH)%gridH};
+    if(g.eel.some(p=>p.x===next.x && p.y===next.y)) { g.alive=false; return; }
+    g.eel.unshift(next);
+    const fishIndex = g.fish.findIndex(f=>f.x===next.x && f.y===next.y);
+    if(fishIndex>=0){
+      const eaten = g.fish.splice(fishIndex,1)[0];
+      g.score += eaten.kind==='bonus' ? 5 : 1;
+      if(g.score >= g.level*10){ g.level += 1; g.speed = Math.max(68, (g.speed||175) - 12); }
+      while(g.fish.length < Math.min(3 + g.level, 9)) g.fish.push(spawnRetroFish(g, gridW, gridH));
+    } else { g.eel.pop(); }
+  }
+  function pixelRect(ctx,x,y,w,h){ ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h)); }
+  function drawRetroFish(ctx, x, y, c, bonus){
+    ctx.fillStyle = '#26330a';
+    if(bonus){
+      pixelRect(ctx,x+c*.25,y+c*.15,c*.5,c*.18); pixelRect(ctx,x+c*.18,y+c*.33,c*.65,c*.25); pixelRect(ctx,x+c*.30,y+c*.58,c*.45,c*.18); pixelRect(ctx,x+c*.05,y+c*.38,c*.18,c*.12); pixelRect(ctx,x+c*.76,y+c*.32,c*.15,c*.12); pixelRect(ctx,x+c*.76,y+c*.55,c*.15,c*.12);
+    } else {
+      pixelRect(ctx,x+c*.18,y+c*.34,c*.52,c*.28); pixelRect(ctx,x+c*.04,y+c*.40,c*.18,c*.16); pixelRect(ctx,x+c*.68,y+c*.27,c*.18,c*.12); pixelRect(ctx,x+c*.68,y+c*.61,c*.18,c*.12); pixelRect(ctx,x+c*.55,y+c*.40,c*.08,c*.08);
+    }
+  }
+  function drawRetroMoray(canvas, g, gridW, gridH, cell){
+    if(!canvas || !g) return;
+    const ctx = canvas.getContext('2d');
+    const w = gridW*cell, h = gridH*cell;
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle = '#9fca22'; ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle = 'rgba(38,51,10,.09)'; ctx.lineWidth = 1;
+    for(let i=0;i<=gridW;i++){ ctx.beginPath(); ctx.moveTo(i*cell,0); ctx.lineTo(i*cell,h); ctx.stroke(); }
+    for(let j=0;j<=gridH;j++){ ctx.beginPath(); ctx.moveTo(0,j*cell); ctx.lineTo(w,j*cell); ctx.stroke(); }
+    g.fish.forEach(f=>drawRetroFish(ctx, f.x*cell, f.y*cell, cell, f.kind==='bonus'));
+    ctx.fillStyle = '#26330a';
+    g.eel.forEach((p,i)=>{
+      const x=p.x*cell, y=p.y*cell;
+      if(i===0){ pixelRect(ctx,x+3,y+3,cell-6,cell-6); pixelRect(ctx,x+cell-5,y+4,3,3); pixelRect(ctx,x+cell-5,y+cell-7,3,3); }
+      else { pixelRect(ctx,x+5,y+6,cell-10,cell-12); pixelRect(ctx,x+6,y+4,cell-12,3); pixelRect(ctx,x+6,y+cell-7,cell-12,3); }
+    });
+    if(!g.alive){
+      ctx.fillStyle='rgba(159,202,34,.84)'; ctx.fillRect(0,0,w,h);
+      ctx.fillStyle='#26330a'; ctx.font='bold 32px monospace'; ctx.textAlign='center'; ctx.fillText('GAME OVER',w/2,h/2-10);
+      ctx.font='bold 14px monospace'; ctx.fillText('TOCA PARA JUGAR',w/2,h/2+20);
+    } else if(g.paused){
+      ctx.fillStyle='rgba(159,202,34,.78)'; ctx.fillRect(0,0,w,h);
+      ctx.fillStyle='#26330a'; ctx.font='bold 30px monospace'; ctx.textAlign='center'; ctx.fillText('PAUSA',w/2,h/2-8);
+      ctx.font='bold 13px monospace'; ctx.fillText('TOCA PARA JUGAR',w/2,h/2+18);
+    }
+  }
+
+  function gMake(){
+    const eel=[{x:7,y:8},{x:6,y:8},{x:5,y:8},{x:4,y:8}];
+    const g={eel, dir:{x:1,y:0}, next:{x:1,y:0}, fish:[], score:0, level:1, alive:true, speed:175, paused:true};
+    while(g.fish.length<4) g.fish.push(spawnRetroFish(g,G_GRIDW,G_GRIDH));
+    return g;
+  }
+  function gSave(){ try{ if(game) localStorage.setItem(G_SAVE, JSON.stringify({...game, paused:true})); }catch(_){} }
+  function gLoad(){ try{ const raw=localStorage.getItem(G_SAVE); if(raw){ const g=JSON.parse(raw); if(g&&Array.isArray(g.eel)&&Array.isArray(g.fish)){ g.paused=true; g.alive=g.alive!==false; g.dir=g.dir||{x:1,y:0}; g.next=g.next||g.dir; g.speed=g.speed||175; return g; } } }catch(_){} return gMake(); }
+  function gFit(){ const cv=$("gcanvas"); if(!cv) return; const host=cv.parentElement; const w=Math.max(220,(host?host.clientWidth:300)) - 10; gCell=Math.max(9, Math.min(20, Math.floor(w/G_GRIDW))); cv.width=G_GRIDW*gCell; cv.height=G_GRIDH*gCell; gDraw(); }
+  function gDraw(){ const cv=$("gcanvas"); if(cv&&game) drawRetroMoray(cv, game, G_GRIDW,G_GRIDH,gCell); }
+  function gStatus(){ if(!game) return 'PAUSADO'; return !game.alive?'GAME OVER':(game.paused?'PAUSADO':'EN JUEGO'); }
+  function gHud(){
+    const st=gStatus();
+    if($("gScore")) $("gScore").textContent=String(game?game.score:0).padStart(4,'0');
+    if($("gSize")) $("gSize").textContent=game?game.eel.length:0;
+    if($("gLevel")) $("gLevel").textContent=game?game.level:1;
+    if($("gMorena")) $("gMorena").textContent=game?game.eel.length:0;
+    if($("gStatus")) $("gStatus").textContent=st;
+    const btn=$("gPlay"); if(btn) btn.textContent = st==='GAME OVER'?'▶ Jugar de nuevo':(st==='PAUSADO'?'▶ Continuar':'⏸ Pausar');
+    const over=$("gOver"); if(over) over.hidden = st!=='GAME OVER';
+  }
+  function gSetDir(x,y){ if(!game||!game.alive) return; if(game.dir.x+x===0 && game.dir.y+y===0) return; game.next={x,y}; }
+  function gReset(){ game=gMake(); gIdle=false; gFit(); gHud(); gSave(); const s=$("gSaved"); if(s) s.textContent=""; }
+  function gToggle(){ if(!game) return; if(!game.alive){ gReset(); return; } game.paused=!game.paused; gIdle=false; gHud(); gDraw(); }
+  function gTick(){
+    if(game && game.alive && !game.paused){
+      stepRetroMoray(game,G_GRIDW,G_GRIDH); gDraw(); gHud(); gIdle=false;
+      gTimer=setTimeout(gTick, Math.max(62, game.speed||170));
+    } else {
+      if(game && !gIdle){ gDraw(); gHud(); gIdle=true; }
+      gTimer=setTimeout(gTick, 220);
+    }
+  }
+  function gOpen(){
+    const m=$("gmodal"); if(!m) return;
+    m.hidden=false;
+    if(!game) game=gLoad();
+    const sel=$("gName"); if(sel) sel.value = (picked!=="Todos" && SCORE_NAMES.includes(picked)) ? picked : SCORE_NAMES[0];
+    gFit(); gHud(); renderLB(); paintLBLive();
+    clearTimeout(gTimer); gTimer=setTimeout(gTick,200);
+  }
+  function gClose(){ if(game) game.paused=true; gSave(); clearTimeout(gTimer); const m=$("gmodal"); if(m) m.hidden=true; }
+
+  // leaderboard
+  function lbArray(){ return Object.values(leaderboard||{}).filter(r=>r&&r.name).sort((a,b)=>Number(b.score||0)-Number(a.score||0)).slice(0,10); }
+  function lbLoadLocal(){ try{ const raw=localStorage.getItem(LB_LOCAL); if(raw){ const o=JSON.parse(raw); if(o&&typeof o==='object') leaderboard=o; } }catch(_){} }
+  function lbSaveLocal(){ try{ localStorage.setItem(LB_LOCAL, JSON.stringify(leaderboard)); }catch(_){} }
+  function paintLBLive(){ const d=$("gLive"); if(d) d.style.color = fbConn ? "#41e6ad" : "#5d8090"; }
+  function renderLB(){
+    const box=$("gLB"); if(!box) return;
+    const list=lbArray();
+    box.innerHTML = list.length===0 ? `<p class="lb-empty">Aún no hay puntajes. ¡Sé el primero! 🐟</p>`
+      : list.map((r,i)=>`<div class="lb-row${(picked!=="Todos"&&r.name===picked)?' me':''}"><span class="lb-rank">#${i+1}</span><span class="lb-name">${esc(r.name)}</span><span class="lb-score num">${String(r.score).padStart(4,'0')}</span></div>`).join("");
+  }
+  function submitScore(){
+    const sel=$("gName"); const name=(sel&&sel.value)||picked;
+    const score=Number(game&&game.score||0);
+    const sv=$("gSaved");
+    if(!name || name==="Todos" || score<=0){ if(sv) sv.textContent="Elige un nombre y juega primero."; return; }
+    const prev=leaderboard[name];
+    if(prev && Number(prev.score||0) >= score){ if(sv) sv.textContent="Tu mejor sigue siendo "+String(prev.score).padStart(4,'0')+"."; return; }
+    const entry={name, score, level:Number(game&&game.level||1), size:Number(game&&game.eel&&game.eel.length||0), date:new Date().toLocaleString('es-CL'), at:Date.now()};
+    leaderboard = Object.assign({}, leaderboard, {[name]:entry});
+    lbSaveLocal(); renderLB(); if(sv) sv.textContent="¡Récord guardado! 🏆";
+    if(fbSetFn && fbDb && fbRefFn){ const key=String(name).replace(/[.#$\[\]\/]/g,'_'); try{ fbSetFn(fbRefFn(fbDb,"rooms/"+ROOM+"/morena/"+key), entry).catch(e=>console.warn(e)); }catch(_){} }
+  }
+
+  function initGame(){
+    const sel=$("gName"); if(sel) sel.innerHTML = SCORE_NAMES.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");
+    const fab=$("gfab"); if(fab) fab.addEventListener("click", gOpen);
+    const cls=$("gclose"); if(cls) cls.addEventListener("click", gClose);
+    const m=$("gmodal"); if(m) m.addEventListener("click", (e)=>{ if(e.target===m) gClose(); });
+    const play=$("gPlay"); if(play) play.addEventListener("click", (e)=>{ e.currentTarget.blur(); gToggle(); });
+    const nw=$("gNew"); if(nw) nw.addEventListener("click", (e)=>{ e.currentTarget.blur(); gReset(); });
+    const svb=$("gSave"); if(svb) svb.addEventListener("click", submitScore);
+    document.querySelectorAll("#gmodal .gbtn").forEach(b=>b.addEventListener("click", (e)=>{
+      e.currentTarget.blur(); const d=b.dataset.d;
+      if(d==="up") gSetDir(0,-1); else if(d==="down") gSetDir(0,1); else if(d==="left") gSetDir(-1,0); else if(d==="right") gSetDir(1,0);
+    }));
+    const cv=$("gcanvas");
+    if(cv){
+      let sx=0, sy=0;
+      cv.addEventListener("touchstart", (e)=>{ const t=e.touches[0]; sx=t.clientX; sy=t.clientY; }, {passive:true});
+      cv.addEventListener("touchmove", (e)=>{ e.preventDefault(); }, {passive:false});
+      cv.addEventListener("touchend", (e)=>{
+        e.preventDefault();
+        const t=e.changedTouches[0]; const dx=t.clientX-sx, dy=t.clientY-sy, ax=Math.abs(dx), ay=Math.abs(dy);
+        if(Math.max(ax,ay)<24){ gToggle(); return; }
+        if(ax>ay) gSetDir(dx>0?1:-1,0); else gSetDir(0, dy>0?1:-1);
+      }, {passive:false});
+      cv.addEventListener("click", ()=>{ gToggle(); });
+    }
+    window.addEventListener("keydown", (e)=>{
+      if(!m || m.hidden) return;
+      const k=(e.key||"").toLowerCase();
+      if(k==='arrowup'||k==='w'){ e.preventDefault(); gSetDir(0,-1); }
+      else if(k==='arrowdown'||k==='s'){ e.preventDefault(); gSetDir(0,1); }
+      else if(k==='arrowleft'||k==='a'){ e.preventDefault(); gSetDir(-1,0); }
+      else if(k==='arrowright'||k==='d'){ e.preventDefault(); gSetDir(1,0); }
+      else if(k===' '){ e.preventDefault(); gToggle(); }
+      else if(k==='escape'){ gClose(); }
+    });
+    window.addEventListener("resize", ()=>{ const mm=$("gmodal"); if(mm && !mm.hidden) gFit(); });
+  }
+
   // ── boot ──
   renderChips();
   initAlertsUI();
+  lbLoadLocal();
+  initGame();
   buildAll();
   setInterval(tick, 1000);
   document.addEventListener("click", ensureAudio, { once:true });
